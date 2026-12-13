@@ -35,3 +35,24 @@ tsetmc فقط به IP ایران جواب می‌دهد (VPN خاموش).
 ```bash
 python -m pytest tests
 ```
+
+## کیفیت‌سنجی استاندارد داده
+
+```bash
+python check_quality.py data                 # پوشه‌ای که orderbook_5min_wide.csv دارد
+python check_quality.py data.zip             # یا zip همان پوشه
+```
+
+فقط pandas و numpy لازم دارد. همه‌ی بررسی‌ها کد دارند (S ساختار، M داده‌ی گم‌شده،
+B سلامت دفتر، F کهنگی/تکرار، P پرش قیمت) و آستانه‌ها آرگومان‌اند
+(`--spread-max`، `--stale-min`، `--jump-intraday`، `--jump-overnight`، …).
+فهرست کامل در توضیح ابتدای `check_quality.py` است.
+
+یک بار «قابل‌استفاده» است اگر جلسه فعال باشد، هر دو سمت دفتر باشد، دفتر متقاطع نباشد
+و اسپرد ≤ `--spread-max` باشد.
+
+خروجی در `<input>/quality/`: `summary.csv` (نمره‌ی PASS/WARN/FAIL هر صندوق)،
+`fund_day.csv` (وضعیت هر صندوق در هر روز)، `issues.csv` (همه‌ی موارد پرچم‌خورده)،
+`market_days.csv` (روزهای بسته‌ی بازار)، `report.md` (گزارش خوانا).
+
+گزارش داده‌ی ۲۰۲۵-۰۱ تا ۲۰۲۶-۱۲: `reports/quality_2025-01_2026-12/report.md`.
